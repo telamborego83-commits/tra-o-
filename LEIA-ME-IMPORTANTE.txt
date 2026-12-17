@@ -1,0 +1,34 @@
+TRAÇO — PROFESSOR DE DESENHO COM GEMINI (versão integrada)
+
+O QUE É
+Aplicativo web responsivo com servidor Node.js. O servidor recebe a imagem, chama a API Gemini e devolve cinco etapas com guias vetoriais SVG. A chave fica no servidor, não no navegador.
+
+IMPORTANTE SOBRE A CHAVE
+A chave enviada anteriormente no chat deve ser REVOGADA no Google AI Studio. Crie uma NOVA chave e não a envie no ChatGPT nem a coloque em public/index.html.
+Configure a nova chave no serviço hospedado como variável privada:
+GEMINI_API_KEY = sua chave nova
+
+PUBLICAR (exige uma conta GitHub e uma conta Render)
+1. Entre em https://github.com e crie um repositório privado chamado traco-professor.
+2. No celular, abra o repositório > Add file > Upload files.
+3. Envie TODOS os arquivos e pastas deste ZIP (server.js, package.json, render.yaml, .gitignore e a pasta public com index.html). Faça Commit.
+4. Entre em https://render.com e crie uma conta/entre.
+5. No painel Render escolha New > Blueprint e conecte o repositório GitHub. Se Blueprint não aparecer, escolha New > Web Service, conecte o repo, Runtime Node, Build Command `npm install`, Start Command `npm start`.
+6. No serviço, abra Environment > Add Environment Variable:
+   Key: GEMINI_API_KEY
+   Value: cole a NOVA chave criada no AI Studio.
+   Salve e aguarde o deploy.
+7. Abra a URL *.onrender.com fornecida pelo Render. Essa será a versão online do Traço. No navegador do Android, menu > Adicionar à tela inicial, se disponível.
+
+TESTE
+Abra https://SUA-URL.onrender.com/api/health
+Deve aparecer JSON com "ok":true e "configured":true.
+Depois abra a URL principal, escolha uma imagem JPG/PNG/WEBP até 8 MB e toque em "Analisar com Gemini".
+
+LIMITAÇÕES HONESTAS
+- Não há hospedagem nem contas criadas por nós. Você precisa concluir o upload do repositório e a publicação, porque isso exige autenticação na sua conta.
+- O plano gratuito do Render pode suspender o serviço após inatividade e levar algum tempo para acordar.
+- O uso da Gemini API pode ter cotas, limites ou cobrança conforme o modelo, região e conta. Confira o AI Studio antes de usar em volume.
+- A IA pode errar posições/partes. O app oferece camadas vetoriais e desenho manual para correção.
+- O editor mantém a referência e os guias vetoriais; esta versão ainda não oferece todos os recursos avançados de seleção de pontos e edição de nós SVG.
+- Nunca compartilhe sua chave. Se vazar, revogue-a e crie outra.
